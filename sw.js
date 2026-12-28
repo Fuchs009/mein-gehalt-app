@@ -1,5 +1,5 @@
 // Repair release 1.2.1: never return a redirected cached response for a navigation.
-const CACHE='mein-gehalt-public-v2-1.2.3';
+const CACHE='mein-gehalt-public-v2-1.2.4';
 const SHELL=new URL('./',self.registration.scope).href;
 const ASSETS=['style-v2.css','app-v2.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','app-project-v4.json'];
 const assetURLs=ASSETS.map(asset=>new URL(asset,SHELL).href);
