@@ -1,0 +1,7 @@
+# Private Sicherungen gehören niemals in dieses öffentliche Repository
+*Gehalt*.json
+*Uebergabe*.json
+*.xlsx
+*.csv
+*.pdf
+node_modules/
