@@ -3,7 +3,7 @@
 Eigentümer hat keine Programmierkenntnisse: Deutsch, einfache Worte, ein Schritt nach dem anderen.
 
 - Stand: Version 1.2.3 ist live, vom Eigentümer installiert und bestätigt (Dezember 2026). Umzug von ChatGPT erledigt; die alte ChatGPT-Seite wird nicht mehr gepflegt.
-- Zertifikat und Dateien live geprüft. Offen: bei GitHub unter Settings > Pages „Enforce HTTPS“ einschalten (macht der Eigentümer).
+- Zertifikat, Dateien und erzwungenes HTTPS live geprüft. Keine offenen Punkte.
 - Offline-App (PWA) für eine persönliche Gehaltschronik. Technik und Datenformat: `README.md`.
 - Adresse: https://gehalt.fuchs-boule.de (GitHub Pages, Zweig `gh-pages`; Quellcode im Zweig `main`).
 - Dieses Repository ist ÖFFENTLICH. Niemals Gehaltsdaten, Sicherungsdateien, Bildschirmfotos mit Zahlen oder persönliche Angaben einchecken. Tests nur mit erfundenen Zahlen.
