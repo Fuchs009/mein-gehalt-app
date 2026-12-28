@@ -28,6 +28,10 @@ const version=d=>/APP_VERSION='([^']+)'/.exec(fs.readFileSync(d+'/app-v2.js','ut
   assert.equal(await daten(),vorher,'Daten nach Update unverändert');console.log('Update',version(alt),'->',version(neu),'ok');}
  await bereit();await new Promise(r=>{srv.close(r);srv.closeAllConnections();});
  await p.reload();await p.waitForSelector('#lifetimeNet');assert.equal(await anzahl(),3);
+ for(const [id,w] of [['imprintDialog',/32339 Espelkamp/],['privacyDialog',/GitHub Pages[\s\S]*Nordrhein-Westfalen/]]){
+  await p.click(`[data-legal=${id}]`);assert.match(await p.innerText('#'+id),w);assert(await p.evaluate(i=>{const d=document.getElementById(i);return d.scrollWidth<=d.clientWidth;},id),id+' zu breit');
+  if(process.env.BILDER)await p.screenshot({path:path.join(process.env.BILDER,id+'.png')});await p.click(`#${id} .close`);assert(!await p.evaluate(i=>document.getElementById(i).open,id));}
+ if(process.env.BILDER)await p.screenshot({path:path.join(process.env.BILDER,'fuss.png'),fullPage:true});
  await p.locator('[data-add]').first().click();await p.fill('#monthInput','2020-04');await p.fill('#grossInput','3000,00');await p.fill('#dedInput','1000,00');
  await p.click('#editDialog button[type=submit]');await p.waitForTimeout(300);assert.equal(await anzahl(),4);
  const dl=p.waitForEvent('download');await p.evaluate(()=>document.getElementById('exportBtn').click());const f=path.join(tmp,'e.json');await (await dl).saveAs(f);

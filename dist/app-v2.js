@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const KEY='mein-gehalt:local:v2';
-const APP_VERSION='1.2.3';
+const APP_VERSION='1.2.4';
 const PROJECT_SOURCE='app-project-v4.json';
 const fmt=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
 const number=new Intl.NumberFormat('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
@@ -267,6 +267,8 @@ $('exportBtn').onclick=async()=>{
 };
 document.querySelectorAll('[data-import]').forEach(btn=>btn.onclick=()=>$('importFile').click());
 $('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text()),decoded=decodeBackup(obj);if(!decoded)throw Error('Ungültige Datei');if(!records.length||confirm('Die Sicherung enthält '+decoded.records.length+' Monate. Alle lokalen Abrechnungen und die persönliche Historie durch die Sicherung ersetzen? Die App-Version bleibt unverändert.')){if(persist(decoded.records,decoded.profile)){page=1;$('yearFilter').value='all';$('monthChartYear').value='all';$('annualFrom').value='all';$('annualTo').value='all';range='all';render();switchTab('month');toast('Persönliche Daten importiert. App-Version unverändert.');}}}catch(error){toast('Diese Datei ist keine gültige Mein-Gehalt-Sicherung.');}finally{e.target.value='';}};
+document.querySelectorAll('[data-legal]').forEach(btn=>btn.onclick=()=>$(btn.dataset.legal).showModal());
+document.querySelectorAll('[data-close-legal]').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
 window.addEventListener('appinstalled',()=>{installPrompt=null;$('installBtn').hidden=true;toast('App installiert.');});
 $('installBtn').onclick=async()=>{if(installPrompt){try{await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;}catch{$('installDialog').showModal();}}else $('installDialog').showModal();};

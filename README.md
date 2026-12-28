@@ -36,3 +36,6 @@ Die Startüberschrift lautet „Meine Gehaltsentwicklung.“. Der Service Worker
 
 ## Version 1.2.3
 Umzug von ChatGPT Sites zu GitHub Pages: Quellcode im Zweig `main`, ausgelieferte Dateien im Zweig `gh-pages`, Adresse https://gehalt.fuchs-boule.de. Funktionen und Datenformate sind unverändert. Eine neue Adresse hat einen eigenen Browserspeicher; vorhandene Daten werden einmalig per Sicherungsdatei importiert.
+
+## Version 1.2.4
+Impressum und Datenschutz als Fenster über zwei Links in der Fußzeile (auf jedem Reiter erreichbar, auch offline). Bei Änderungen an Hosting oder Datenübertragung den Datenschutztext anpassen.
