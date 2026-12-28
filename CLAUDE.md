@@ -17,3 +17,10 @@ Eigentümer hat keine Programmierkenntnisse: Deutsch, einfache Worte, ein Schrit
 4. Auf `main` committen und pushen, dann `scripts/veroeffentlichen.sh`.
 5. Dateien unter der Adresse mit `dist/` vergleichen. `CNAME` und `.nojekyll` nie löschen.
 6. Eigentümer: App öffnen, „Update“ tippen. Vorher Sicherung exportieren lassen.
+
+## Gut zu wissen
+- Impressum und Datenschutz stehen in `dist/index.html` (Fenster `imprintDialog`, `privacyDialog`, Links in der Fußzeile). Name, Anschrift und E-Mail sind dieselben wie in der Boule Arena (Repository `Fuchs009/Boule-Arena`, `src/impressum.html`, `src/datenschutz.html`): bei Änderungen beide Apps anpassen.
+- DNS bei Febas: `gehalt` CNAME `fuchs009.github.io`, TTL 3600. Andere Einträge dort nie ändern. „Enforce HTTPS“ ist bei GitHub eingeschaltet.
+- Der Eigentümer nutzt die App auf einem Android-Handy; iPhone/iPad ist nicht getestet.
+- Die App hat keine PIN; der Eigentümer weiß das und kann sie sich bei Bedarf wünschen.
+- Für Änderungen an der App ist seine Sicherungsdatei nicht nötig. Schickt er sie trotzdem, nur im Scratchpad verwenden.
