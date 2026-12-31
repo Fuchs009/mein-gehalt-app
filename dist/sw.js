@@ -1,7 +1,7 @@
 // Repair release 1.2.1: never return a redirected cached response for a navigation.
-const CACHE='mein-gehalt-public-v2-1.2.4';
+const CACHE='mein-gehalt-public-v2-1.3.0';
 const SHELL=new URL('./',self.registration.scope).href;
-const ASSETS=['style-v2.css','app-v2.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','app-project-v4.json'];
+const ASSETS=['style-v2.css','app-v2.js','fuchsfenster.css','fuchsfenster.js','neuigkeiten.js','fuchs.webp','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','app-project-v4.json'];
 const assetURLs=ASSETS.map(asset=>new URL(asset,SHELL).href);
 async function prepareOffline(){
  const cache=await caches.open(CACHE);
@@ -23,7 +23,14 @@ async function prepareOffline(){
 }
 self.addEventListener('install',event=>event.waitUntil(prepareOffline()));
 self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting();});
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mein-gehalt-public-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ const old=(await caches.keys()).filter(k=>k.startsWith('mein-gehalt-public-')&&k!==CACHE);
+ // Bisherige Version merken, damit die App danach „von … auf …“ zeigen kann. Die kleinste war aktiv, größere wurden nur geladen.
+ const from=old.map(k=>k.split('-').pop()).filter(v=>/^\d+\.\d+\.\d+$/.test(v)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))[0];
+ if(from)await (await caches.open(CACHE)).put(SHELL+'vorher',new Response(from));
+ for(const k of old)await caches.delete(k);
+ await self.clients.claim();
+})()));
 async function serveNavigation(request){
  const cache=await caches.open(CACHE);
  const shell=await cache.match(SHELL);

@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const KEY='mein-gehalt:local:v2';
-const APP_VERSION='1.2.4';
+const APP_VERSION='1.3.0';
 const PROJECT_SOURCE='app-project-v4.json';
 const fmt=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
 const number=new Intl.NumberFormat('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
@@ -267,6 +267,7 @@ $('exportBtn').onclick=async()=>{
 };
 document.querySelectorAll('[data-import]').forEach(btn=>btn.onclick=()=>$('importFile').click());
 $('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text()),decoded=decodeBackup(obj);if(!decoded)throw Error('Ungültige Datei');if(!records.length||confirm('Die Sicherung enthält '+decoded.records.length+' Monate. Alle lokalen Abrechnungen und die persönliche Historie durch die Sicherung ersetzen? Die App-Version bleibt unverändert.')){if(persist(decoded.records,decoded.profile)){page=1;$('yearFilter').value='all';$('monthChartYear').value='all';$('annualFrom').value='all';$('annualTo').value='all';range='all';render();switchTab('month');toast('Persönliche Daten importiert. App-Version unverändert.');}}}catch(error){toast('Diese Datei ist keine gültige Mein-Gehalt-Sicherung.');}finally{e.target.value='';}};
+$('forwardBtn').onclick=FuchsFenster.teilen;$('newsBtn').onclick=FuchsFenster.neuigkeiten;
 document.querySelectorAll('[data-legal]').forEach(btn=>btn.onclick=()=>$(btn.dataset.legal).showModal());
 document.querySelectorAll('[data-close-legal]').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
@@ -281,20 +282,25 @@ function updateStatus(message,action='check',busy=false){
  $('updateStatus').textContent=message;
  updateButtons.forEach(btn=>{btn.disabled=busy;btn.dataset.action=action;btn.classList.toggle('update-available',action==='install');const label=btn.querySelector('[data-update-label]');if(label)label.textContent=action==='install'?'Update installieren':busy?'Wird geprüft …':btn.classList.contains('update-top')?'Update':'Update prüfen';btn.setAttribute('aria-label',action==='install'?'Verfügbares App-Update installieren':'App-Update prüfen');});
 }
-function noticeWaiting(reg){if(reg.waiting){updateStatus('Ein Update ist verfügbar. Installiere es, um die neue Version zu nutzen. Deine Daten bleiben erhalten.','install');return true;}return false;}
+function noticeWaiting(reg){if(reg.waiting){updateStatus('Ein Update ist verfügbar. Installiere es, um die neue Version zu nutzen. Deine Daten bleiben erhalten.','install');FuchsFenster.angebot();return true;}return false;}
 function watchInstalling(reg){
  const worker=reg.installing;if(!worker)return;
  worker.addEventListener('statechange',()=>{if(worker.state==='installed'){checkingUpdate=false;if(!noticeWaiting(reg))updateStatus('App ist aktuell.');}else if(worker.state==='redundant'){checkingUpdate=false;updateStatus('Update konnte nicht geladen werden. Bitte erneut prüfen.');}});
 }
+function installUpdate(){
+ installRequested=true;updateStatus('Update wird installiert. Deine Daten bleiben gespeichert.','install',true);
+ swRegistration.waiting.postMessage({type:'SKIP_WAITING'});
+ setTimeout(()=>{if(!reloadDone){updateStatus('Falls die neue Version noch nicht sichtbar ist, schließe die App und öffne sie erneut.');}},15000);
+}
+// Update-Fenster des Fuchses und „Weiterleiten“ (fuchsfenster.js). Verschickt wird nur der Link, nie Gehaltsdaten.
+FuchsFenster.start({version:APP_VERSION,prefix:'mein-gehalt-public-v2-',url:'https://gehalt.fuchs-boule.de/',betreff:'Mein Gehalt',
+ text:'Schau dir mal „Mein Gehalt“ an: Damit behältst du dein Gehalt Monat für Monat im Blick. Kostenlos, ohne Konto und auch ohne Internet:',
+ sicher:'Deine Abrechnungen bleiben erhalten.',hinweis:'Verschickt wird nur der Link zur App. Deine Gehaltsdaten bleiben auf deinem Gerät.',
+ wartet:()=>!!swRegistration?.waiting,installieren:installUpdate});
 async function checkOrInstallUpdate(){
  if(!('serviceWorker' in navigator)){toast('Dieser Browser unterstützt keine App-Updates.');return;}
  if(!swRegistration){toast('Die App wird noch vorbereitet. Versuche es gleich erneut.');return;}
- if(swRegistration.waiting){
-  installRequested=true;updateStatus('Update wird installiert. Deine Daten bleiben gespeichert.','install',true);
-  swRegistration.waiting.postMessage({type:'SKIP_WAITING'});
-  setTimeout(()=>{if(!reloadDone){updateStatus('Falls die neue Version noch nicht sichtbar ist, schließe die App und öffne sie erneut.');}},15000);
-  return;
- }
+ if(swRegistration.waiting){FuchsFenster.angebot(true);return;}
  if(!navigator.onLine){toast('Für eine Update-Prüfung brauchst du kurz eine Internetverbindung.');return;}
  if(checkingUpdate)return;
  checkingUpdate=true;updateStatus('Suche nach neuer Version …','check',true);

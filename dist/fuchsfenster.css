@@ -1,0 +1,39 @@
+/* Fenster des Fuchses: Update und Weiterleiten. Dieselbe Datei in Rechne wie ein Fuchs, Mein Gehalt, Freischaltwerkzeug und Boule Arena. */
+dialog.ff{box-sizing:border-box;width:min(440px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0 18px;border:0;border-radius:18px;overflow:auto;overscroll-behavior:contain;background:#fff;color:#0f172a;color-scheme:light;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;box-shadow:0 18px 40px #0006}
+dialog.ff::backdrop{background:rgba(13,29,52,.7)}
+.ff *{box-sizing:border-box}
+.ff p{margin:0 0 10px;font-size:15px;line-height:1.45;color:#334155}
+.ff .ffKopf{display:flex;align-items:center;gap:14px;margin:0 -18px 14px;padding:16px 18px;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff}
+.ff .ffKopf img{flex:none;width:74px;height:94px;object-fit:contain;filter:drop-shadow(0 3px 5px #0007)}
+.ff .ffKopf h2{margin:0;padding:0;font:800 22px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;letter-spacing:0}
+.ff .ffKopf p{margin:5px 0 0;font-size:14.5px;line-height:1.35;color:#e0ebff}
+.ff .ffWeg{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px}
+.ff .ffWeg div{flex:1;min-width:0;border-radius:13px;padding:9px 4px;text-align:center;font-size:12.5px;font-weight:600;background:#e2e8f0;color:#334155}
+.ff .ffWeg div b{display:block;font-size:21px;line-height:1.25;color:inherit}
+.ff .ffWeg i+div{background:#dcfce7;color:#166534}
+.ff .ffWeg i{font-style:normal;font-size:24px;font-weight:800;color:#2563eb}
+.ff .ffSicher{display:flex;gap:8px;align-items:center;border-radius:11px;background:#ecfdf5;color:#166534;padding:9px 11px;margin-bottom:10px;font-size:14px;font-weight:700;line-height:1.35}
+.ff details{border:1px solid #93b4f5;border-radius:13px;margin:0 0 10px;padding:0;overflow:hidden;background:#fff}
+.ff summary{display:flex;align-items:center;gap:9px;min-height:50px;margin:0;padding:8px 12px;background:#eff6ff;color:#1e3a8a;font-size:16px;font-weight:800;cursor:pointer;list-style:none}
+.ff summary::-webkit-details-marker{display:none}
+.ff summary span{flex:1}
+.ff summary::after{content:"▾";font-size:20px}
+.ff details[open]>summary::after{content:"▴"}
+.ff details>div{padding:10px 12px 2px}
+.ff .ffPunkt{display:grid;grid-template-columns:30px 1fr;gap:2px 9px;margin-bottom:13px}
+.ff .ffPunkt>i{grid-row:1/3;font-style:normal;font-size:23px;line-height:1.15;text-align:center}
+.ff .ffPunkt b{font-size:15px;line-height:1.3;color:#0f172a}
+.ff .ffPunkt p{grid-column:2;margin:0;font-size:14px}
+.ff .ffArt{display:inline-block;margin-right:6px;border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:800;vertical-align:1px;background:#dcfce7;color:#166534}
+.ff .ffArt.anders{background:#dbeafe;color:#1e40af}
+.ff .ffArt.behoben{background:#fef3c7;color:#92400e}
+.ff .ffVersion{margin:2px 0 9px;font-size:13px;font-weight:800;color:#475569}
+.ff .ffNachricht{border-left:4px solid #93b4f5;border-radius:4px 11px 11px 4px;background:#eff6ff;color:#1e293b;padding:9px 11px;margin-bottom:12px;font-size:14px;line-height:1.4;white-space:pre-line;overflow-wrap:anywhere}
+.ff .ffMeldung{margin:0 0 6px;font-size:14px;font-weight:700;color:#92400e}
+.ff .ffMeldung:empty{display:none}
+.ff .ffFuss{position:sticky;bottom:0;margin:0 -18px;padding:2px 18px 16px;background:#fff;box-shadow:0 -6px 10px -8px #0005}
+.ff .ffKnopf{display:block;width:100%;min-height:48px;margin:8px 0 0;padding:12px;border:0;border-radius:14px;background:#e2e8f0;color:#334155;font:800 16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;text-decoration:none;white-space:normal;cursor:pointer;transform:none;box-shadow:none}
+.ff .ffKnopf.haupt{background:#2563eb;color:#fff}
+.ff .ffKnopf.gruen{background:#15803d;color:#fff}
+.ff .ffKnopf:disabled{opacity:.6;cursor:default}
+.ff .ffKnopf:focus-visible,.ff summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
