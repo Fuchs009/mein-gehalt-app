@@ -2,7 +2,7 @@
 
 Eigentümer hat keine Programmierkenntnisse: Deutsch, einfache Worte, ein Schritt nach dem anderen.
 
-- Stand: Version 1.3.0 (Update-Fenster mit Fuchs, „Weiterleiten“, einheitliches Impressum), veröffentlicht am 31.12.2026. Umzugsversion 1.2.3 vom Eigentümer bestätigt (Dezember 2026). Umzug von ChatGPT erledigt; die alte ChatGPT-Seite wird nicht mehr gepflegt.
+- Stand: Version 1.3.1 (Update-Fenster mit Fuchs, „Weiterleiten“, einheitliches Impressum), veröffentlicht am 31.12.2026. Umzugsversion 1.2.3 vom Eigentümer bestätigt (Dezember 2026). Umzug von ChatGPT erledigt; die alte ChatGPT-Seite wird nicht mehr gepflegt.
 - Zertifikat, Dateien und erzwungenes HTTPS live geprüft. Keine offenen Punkte.
 - Offline-App (PWA) für eine persönliche Gehaltschronik. Technik und Datenformat: `README.md`.
 - Adresse: https://gehalt.fuchs-boule.de (GitHub Pages, Zweig `gh-pages`; Quellcode im Zweig `main`).

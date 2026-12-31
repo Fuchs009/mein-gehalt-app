@@ -7,7 +7,7 @@
 window.FuchsFenster=(()=>{
   const GESEHEN='fuchs_update_gesehen_v1',ROOT=new URL('./',location.href.split(/[?#]/)[0]).href;
   const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),cmp=(a,b)=>a.localeCompare(b,'en',{numeric:true});
-  let C=null,zeigt=false,laedt=false,gewollt=false,geplant=0,spaeter=null;
+  let C=null,zeigt=false,geplant=0,spaeter=null;
   const lies=()=>{try{return localStorage.getItem(GESEHEN)}catch{return null}},merke=v=>{try{localStorage.setItem(GESEHEN,v)}catch{}};
   // Die Datei neuigkeiten.js enthält nach dem Gleichheitszeichen reines JSON, damit die alte Version die neue Liste lesen kann.
   const liste=t=>JSON.parse(t.slice(t.indexOf('FUCHS_NEUIGKEITEN=[')+18,t.indexOf('\n];')+2));
@@ -45,27 +45,25 @@ window.FuchsFenster=(()=>{
   }
   const vorher=async()=>{const r=await (await caches.open(C.prefix+C.version)).match(ROOT+'vorher');return r&&r.text()};
   // jetzt: die Person hat selbst danach gefragt. Sonst gilt „Später“ bis zum nächsten Start.
-  async function angebot(jetzt){
-    if(jetzt)gewollt=true;
-    if(zeigt||laedt||(geplant&&!jetzt)||!C.wartet())return;
-    laedt=true;
+  function angebot(jetzt){
+    if(zeigt||(geplant&&!jetzt)||!C.wartet())return;
+    clearInterval(geplant);geplant=0;
+    if(jetzt)zeig(true);else geplant=wennFrei(()=>{geplant=0;zeig(false)});
+  }
+  // Version und Neuigkeiten erst beim Anzeigen lesen: Beim Einplanen kann der Stand noch ein anderer sein (Erstinstallation, zweites Update).
+  async function zeig(jetzt){
     const [v,neu]=await C.neueVersion().catch(()=>null)||['neu',[]];
-    laedt=false;jetzt=gewollt;gewollt=false;clearInterval(geplant);geplant=0;
-    if(!jetzt&&spaeter===v)return;
-    const zeig=()=>{
-      geplant=0;
-      if(!C.wartet()||document.querySelector('dialog.ff'))return;
-      zeigt=true;
-      const d=updateFenster('Neues Update ist da!','Der Fuchs hat eine neue Version für dich.',C.version,v,neu,C.sicher,[
-        ['Jetzt aktualisieren',async(zu,k)=>{
-          k.disabled=true;k.textContent='Wird installiert …';melde(d,'');
-          const halt=t=>{k.disabled=false;k.textContent='Jetzt aktualisieren';melde(d,t)};
-          try{await C.installieren();if(v!=='neu')merke(v);setTimeout(()=>halt('Das dauert länger als sonst. Bitte die App ganz schließen und neu öffnen.'),15000)}
-          catch(e){halt('Hat noch nicht geklappt: '+e.message)}
-        },'haupt'],
-        ['Später',zu=>zu()]],()=>{zeigt=false;spaeter=v});
-    };
-    if(jetzt)zeig();else geplant=wennFrei(zeig);
+    if(zeigt||!C.wartet()||document.querySelector('dialog.ff')||(!jetzt&&spaeter===v))return;
+    if(!jetzt&&!frei())return angebot();
+    zeigt=true;
+    const d=updateFenster('Neues Update ist da!','Der Fuchs hat eine neue Version für dich.',C.version,v,neu,C.sicher,[
+      ['Jetzt aktualisieren',async(zu,k)=>{
+        k.disabled=true;k.textContent='Wird installiert …';melde(d,'');
+        const halt=t=>{k.disabled=false;k.textContent='Jetzt aktualisieren';melde(d,t)};
+        try{if(v!=='neu')merke(v);await C.installieren();setTimeout(()=>halt('Das dauert länger als sonst. Bitte die App ganz schließen und neu öffnen.'),15000)}
+        catch(e){merke('');halt('Hat noch nicht geklappt: '+e.message)}
+      },'haupt'],
+      ['Später',zu=>zu()]],()=>{zeigt=false;spaeter=v});
   }
   // Nach dem Update einmal zeigen, was neu ist, falls es vorher niemand gesehen hat.
   async function fertig(){

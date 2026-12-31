@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const KEY='mein-gehalt:local:v2';
-const APP_VERSION='1.3.0';
+const APP_VERSION='1.3.1';
 const PROJECT_SOURCE='app-project-v4.json';
 const fmt=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
 const number=new Intl.NumberFormat('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
