@@ -2,7 +2,7 @@
 
 Eigentümer hat keine Programmierkenntnisse: Deutsch, einfache Worte, ein Schritt nach dem anderen.
 
-- Stand: Version 1.3.1 (Update-Fenster mit Fuchs, „Weiterleiten“, einheitliches Impressum), veröffentlicht am 31.12.2026. Umzugsversion 1.2.3 vom Eigentümer bestätigt (Dezember 2026). Umzug von ChatGPT erledigt; die alte ChatGPT-Seite wird nicht mehr gepflegt.
+- Stand: Version 1.3.2 (Update-Fenster mit Fuchs, „Weiterleiten“, einheitliches Impressum), veröffentlicht am 31.12.2026. Umzugsversion 1.2.3 vom Eigentümer bestätigt (Dezember 2026). Umzug von ChatGPT erledigt; die alte ChatGPT-Seite wird nicht mehr gepflegt.
 - Zertifikat, Dateien und erzwungenes HTTPS live geprüft. Keine offenen Punkte.
 - Offline-App (PWA) für eine persönliche Gehaltschronik. Technik und Datenformat: `README.md`.
 - Adresse: https://gehalt.fuchs-boule.de (GitHub Pages, Zweig `gh-pages`; Quellcode im Zweig `main`).
@@ -17,6 +17,7 @@ Eigentümer hat keine Programmierkenntnisse: Deutsch, einfache Worte, ein Schrit
 4. Auf `main` committen und pushen, dann `scripts/veroeffentlichen.sh`.
 5. Dateien unter der Adresse mit `dist/` vergleichen. `CNAME` und `.nojekyll` nie löschen.
 6. Eigentümer: App öffnen, im Fuchs-Fenster „Jetzt aktualisieren“ tippen. Vorher Sicherung exportieren lassen.
+7. Danach auch die Übersicht `Fuchs_Apps_Uebersicht.txt` (alle fünf Apps, ohne Schlüssel und PIN) erneuern und mitschicken: Versionen, Offenes, was zu tun ist. Alle Textdateien müssen auch nach einem Jahr ohne Vorwissen reichen (Wunsch des Eigentümers, 31.12.2026).
 
 ## Gut zu wissen
 - Gemeinsam in allen Fuchs-Apps (Wunsch des Eigentümers, 31.12.2026): großes Update-Fenster, unten Impressum, Datenschutz und rechts daneben „Weiterleiten“ (WhatsApp, E-Mail; nur Text und Link, nie Daten).

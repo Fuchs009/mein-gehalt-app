@@ -21,6 +21,7 @@ Die private Sicherungsdatei heißt **Mein Gehalt.json**, Format `mein-gehalt-com
 Die Sicherung ist unverschlüsselt; privat aufbewahren. Nicht öffentlich hochladen.
 
 ## Wiederherstellung und Weiterentwicklung in einer neuen Unterhaltung
+Normalfall: Repository `Fuchs009/mein-gehalt-app`, Zweig `main`, holen und `CLAUDE.md` lesen. Die Sicherungsdatei wird dafür nicht gebraucht. Die folgenden Schritte gelten nur, falls das Repository verloren ist.
 1. Lies die persönliche Datei lokal und unterscheide die beiden Bereiche. Benutze ausschließlich `appDefinition.files` zur Rekonstruktion des öffentlichen Projekts. `personalData` ist vertraulich und darf nie in App-Code, Veröffentlichungsarchiv, Git-Repository, Protokolle oder öffentliche Ressourcen eingefügt werden.
 2. Erzeuge für jedes Element unter `appDefinition.files` die Datei am relativen `path`. Bei `encoding:"utf-8"` schreibe `content` als UTF-8, bei `encoding:"base64"` dekodiere `content`. Prüfe, dass alle Pfade im Projektverzeichnis bleiben. Die Dateiliste umfasst HTML, CSS, JS, Manifest, Worker, Icons, dieses Handbuch und Generator. Die Snapshot-Datei selbst ist absichtlich nicht enthalten (sonst rekursive Kopie).
 3. Erzeuge anschließend im Projektverzeichnis mit `python3 scripts/create-project-snapshot.py` erneut `dist/app-project-v4.json`. Damit kann auch die rekonstruierte App eine vollständige Sicherung exportieren.
